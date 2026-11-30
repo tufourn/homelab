@@ -1,38 +1,60 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
-    colmena.url = "github:nix-community/colmena";
+
+    colmena = {
+      url = "github:nix-community/colmena";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
-    self,
     nixpkgs,
-    disko,
-    nixos-facter-modules,
+    flake-utils,
     colmena,
     ...
-  }: {
-    colmenaHive = colmena.lib.makeHive {
-      meta = {
-        nixpkgs = import nixpkgs {
-          system = "x86_64-linux";
-          overlays = [];
+  }:
+    {
+      colmenaHive = colmena.lib.makeHive {
+        meta = {
+          nixpkgs = nixpkgs.legacyPackages.x86_64-linux;
+          specialArgs = {inherit inputs;};
         };
-        specialArgs = {inherit inputs;};
+
+        thinkcentre = {
+          imports = [./hosts/thinkcentre];
+        };
       };
 
-      thinkcentre = {imports = [hosts/thinkcentre];};
-    };
+      nixosConfigurations.thinkcentre = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {inherit inputs;};
+        modules = [./hosts/thinkcentre];
+      };
+    }
+    // flake-utils.lib.eachDefaultSystem (system: let
+      pkgs = nixpkgs.legacyPackages.${system};
+    in {
+      formatter = pkgs.alejandra;
 
-    nixosConfigurations.thinkcentre = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {inherit inputs;};
-      modules = [./hosts/thinkcentre];
-    };
-  };
+      devShells.default = pkgs.mkShell {
+        packages = with pkgs; [
+          colmena.packages.${system}.colmena
+          nixos-anywhere
+
+          nixd
+          alejandra
+
+          just
+        ];
+      };
+    });
 }
