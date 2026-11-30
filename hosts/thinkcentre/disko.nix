@@ -1,8 +1,7 @@
 {...}: {
   disko.devices.disk.main = {
     type = "disk";
-    # KIOXIA EXCERIA PLUS G3
-    device = "/dev/disk/by-id/nvme-eui.00000000000000008ce38e0300b15acd";
+    device = "/dev/disk/by-id/nvme-BC711_NVMe_SK_hynix_256GB____FJA8N626413508U3G_1";
 
     content = {
       type = "gpt";

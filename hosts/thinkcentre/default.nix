@@ -14,6 +14,8 @@
 
   facter.reportPath = ./facter.json;
 
+  virtualisation.incus.enable = true;
+
   services.tailscale.enable = true;
 
   networking = {
@@ -22,7 +24,10 @@
     nftables.enable = true;
     firewall = {
       enable = true;
-      trustedInterfaces = [config.services.tailscale.interfaceName];
+      trustedInterfaces = [
+        config.services.tailscale.interfaceName
+        "incusbr0"
+      ];
       allowedUDPPorts = [config.services.tailscale.port];
     };
   };
@@ -57,6 +62,16 @@
   users.users.root.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMA6cOq8mrhuV0gHWtSdlMEBa+4yHevLqC677fSz5lxb"
   ];
+
+  users.users.tufourn = {
+    isNormalUser = true;
+    uid = 1000;
+    shell = pkgs.bashInteractive;
+    extraGroups = ["wheel" "incus-admin"];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMA6cOq8mrhuV0gHWtSdlMEBa+4yHevLqC677fSz5lxb"
+    ];
+  };
 
   environment.systemPackages = with pkgs; [
     curl
