@@ -2,6 +2,10 @@
   "version": 1,
   "system": "x86_64-linux",
   "virtualisation": "none",
+  "uefi": {
+    "supported": true,
+    "platform_size": 64
+  },
   "hardware": {
     "bios": {
       "apm_info": {
@@ -15,15 +19,15 @@
         "version": 0,
         "video_memory": 0
       },
-      "pnp": true,
+      "pnp": false,
       "pnp_id": 0,
       "lba_support": false,
-      "low_memory_size": 650240,
+      "low_memory_size": 0,
       "smbios_version": 769
     },
     "bridge": [
       {
-        "index": 11,
+        "index": 12,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -81,7 +85,7 @@
           "function": 0,
           "command": 1031,
           "header_type": 1,
-          "secondary_bus": 2,
+          "secondary_bus": 3,
           "prog_if": 0
         },
         "driver": "pcieport",
@@ -95,7 +99,7 @@
         "module_alias": "pci:v00008086d0000A33Dsv000017AAsd00003136bc06sc04i00"
       },
       {
-        "index": 13,
+        "index": 14,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -146,7 +150,7 @@
         "sysfs_bus_id": "0000:00:1f.0",
         "detail": {
           "function": 0,
-          "command": 1027,
+          "command": 1031,
           "header_type": 0,
           "secondary_bus": 0,
           "prog_if": 0
@@ -155,7 +159,79 @@
         "label": "Onboard - Other"
       },
       {
-        "index": 17,
+        "index": 16,
+        "attached_to": 0,
+        "class_list": [
+          "pci",
+          "bridge"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 0,
+          "number": 1
+        },
+        "base_class": {
+          "hex": "0006",
+          "name": "Bridge",
+          "value": 6
+        },
+        "sub_class": {
+          "hex": "0004",
+          "name": "PCI bridge",
+          "value": 4
+        },
+        "pci_interface": {
+          "hex": "0000",
+          "name": "Normal decode",
+          "value": 0
+        },
+        "vendor": {
+          "hex": "8086",
+          "name": "Intel Corporation",
+          "value": 32902
+        },
+        "sub_vendor": {
+          "hex": "17aa",
+          "value": 6058
+        },
+        "device": {
+          "hex": "1901",
+          "value": 6401
+        },
+        "sub_device": {
+          "hex": "3136",
+          "value": 12598
+        },
+        "revision": {
+          "hex": "0007",
+          "value": 7
+        },
+        "model": "Intel PCI bridge",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.0",
+        "sysfs_bus_id": "0000:00:01.0",
+        "detail": {
+          "function": 0,
+          "command": 1031,
+          "header_type": 1,
+          "secondary_bus": 1,
+          "prog_if": 0
+        },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "drivers": [
+          "pcieport"
+        ],
+        "driver_modules": [
+          "pcieportdrv"
+        ],
+        "module_alias": "pci:v00008086d00001901sv000017AAsd00003136bc06sc04i00"
+      },
+      {
+        "index": 19,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -213,7 +289,7 @@
           "function": 0,
           "command": 1031,
           "header_type": 1,
-          "secondary_bus": 1,
+          "secondary_bus": 2,
           "prog_if": 0
         },
         "driver": "pcieport",
@@ -227,7 +303,7 @@
         "module_alias": "pci:v00008086d0000A32Csv000017AAsd00003136bc06sc04i00"
       },
       {
-        "index": 20,
+        "index": 22,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -430,6 +506,7 @@
           "l1tf",
           "mds",
           "swapgs",
+          "taa",
           "itlb_multihit",
           "srbds",
           "mmio_stale_data",
@@ -452,7 +529,7 @@
         "fpu_exception": false,
         "cpuid_level": 22,
         "write_protect": false,
-        "tlb_size": 32764,
+        "tlb_size": 13645,
         "clflush_size": 64,
         "cache_alignment": 64,
         "address_sizes": {
@@ -463,8 +540,8 @@
     ],
     "disk": [
       {
-        "index": 27,
-        "attached_to": 16,
+        "index": 32,
+        "attached_to": 15,
         "class_list": [
           "disk",
           "block_device",
@@ -490,38 +567,38 @@
           "value": 0
         },
         "vendor": {
-          "hex": "1e0f",
-          "value": 7695
+          "hex": "10ec",
+          "value": 4332
         },
         "sub_vendor": {
-          "hex": "1e0f",
-          "value": 7695
+          "hex": "10ec",
+          "value": 4332
         },
         "device": {
-          "hex": "002a",
-          "name": "KIOXIA-EXCERIA PLUS G3 SSD",
-          "value": 42
+          "hex": "5762",
+          "name": "TEAM TM8FP4004T",
+          "value": 22370
         },
         "sub_device": {
-          "hex": "00fb",
-          "value": 251
+          "hex": "5762",
+          "value": 22370
         },
-        "serial": "7FPKS2D5Z0E7",
-        "model": "KIOXIA-EXCERIA PLUS G3 SSD",
+        "serial": "1B2310020142256",
+        "model": "TEAM TM8FP4004T",
         "sysfs_id": "/class/block/nvme0n1",
         "sysfs_bus_id": "nvme0",
-        "sysfs_device_link": "/devices/pci0000:00/0000:00:1b.0/0000:01:00.0/nvme/nvme0",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:1b.0/0000:02:00.0/nvme/nvme0",
         "unix_device_names": [
-          "/dev/disk/by-id/nvme-KIOXIA-EXCERIA_PLUS_G3_SSD_7FPKS2D5Z0E7",
-          "/dev/disk/by-id/nvme-KIOXIA-EXCERIA_PLUS_G3_SSD_7FPKS2D5Z0E7_1",
-          "/dev/disk/by-id/nvme-eui.00000000000000008ce38e0300b15acd",
-          "/dev/disk/by-path/pci-0000:01:00.0-nvme-1",
+          "/dev/disk/by-id/nvme-TEAM_TM8FP4004T_1B2310020142256",
+          "/dev/disk/by-id/nvme-TEAM_TM8FP4004T_1B2310020142256_1",
+          "/dev/disk/by-id/nvme-nvme.10ec-314232333130303230313432323536-5445414d20544d3846503430303454-00000001",
+          "/dev/disk/by-path/pci-0000:02:00.0-nvme-1",
           "/dev/nvme0n1"
         ],
         "resources": [
           {
             "type": "disk_geo",
-            "cylinders": 953869,
+            "cylinders": 3907018,
             "heads": 64,
             "sectors": 32,
             "size": "0x0",
@@ -530,7 +607,7 @@
           {
             "type": "size",
             "unit": "sectors",
-            "value_1": 1953525168,
+            "value_1": 8001573552,
             "value_2": 512
           }
         ],
@@ -544,8 +621,8 @@
         ]
       },
       {
-        "index": 28,
-        "attached_to": 14,
+        "index": 33,
+        "attached_to": 10,
         "class_list": [
           "disk",
           "block_device",
@@ -591,13 +668,13 @@
         "model": "BC711 NVMe SK hynix 256GB",
         "sysfs_id": "/class/block/nvme1n1",
         "sysfs_bus_id": "nvme1",
-        "sysfs_device_link": "/devices/pci0000:00/0000:00:1c.0/0000:02:00.0/nvme/nvme1",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:1c.0/0000:03:00.0/nvme/nvme1",
         "unix_device_names": [
           "/dev/disk/by-id/nvme-BC711_NVMe_SK_hynix_256GB__FJA8N626413508U3G",
           "/dev/disk/by-id/nvme-BC711_NVMe_SK_hynix_256GB____FJA8N626413508U3G",
           "/dev/disk/by-id/nvme-BC711_NVMe_SK_hynix_256GB____FJA8N626413508U3G_1",
           "/dev/disk/by-id/nvme-nvme.1c5c-202020464a41384e363236343133353038553347-4243373131204e564d6520534b2068796e6978203235364742-00000001",
-          "/dev/disk/by-path/pci-0000:02:00.0-nvme-1",
+          "/dev/disk/by-path/pci-0000:03:00.0-nvme-1",
           "/dev/nvme1n1"
         ],
         "resources": [
@@ -628,7 +705,7 @@
     ],
     "graphics_card": [
       {
-        "index": 23,
+        "index": 27,
         "attached_to": 0,
         "class_list": [
           "graphics_card",
@@ -681,7 +758,7 @@
         "resources": [
           {
             "type": "io",
-            "base": 12288,
+            "base": 16384,
             "range": 64,
             "enabled": true,
             "access": "read_write"
@@ -708,8 +785,8 @@
     ],
     "hub": [
       {
-        "index": 29,
-        "attached_to": 24,
+        "index": 34,
+        "attached_to": 28,
         "class_list": [
           "usb",
           "hub"
@@ -730,7 +807,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.0.9 xhci-hcd",
+          "name": "Linux 6.18.67 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -740,11 +817,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "7.00",
+          "name": "6.18",
           "value": 0
         },
         "serial": "0000:00:14.0",
-        "model": "Linux 7.0.9 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.67 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb1/1-0:1.0",
         "sysfs_bus_id": "1-0:1.0",
         "resources": [
@@ -792,11 +869,11 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0002d0700dc09dsc00dp01ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0002d0618dc09dsc00dp01ic09isc00ip00in00"
       },
       {
-        "index": 30,
-        "attached_to": 24,
+        "index": 35,
+        "attached_to": 28,
         "class_list": [
           "usb",
           "hub"
@@ -817,7 +894,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.0.9 xhci-hcd",
+          "name": "Linux 6.18.67 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -827,11 +904,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "7.00",
+          "name": "6.18",
           "value": 0
         },
         "serial": "0000:00:14.0",
-        "model": "Linux 7.0.9 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.67 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb2/2-0:1.0",
         "sysfs_bus_id": "2-0:1.0",
         "detail": {
@@ -869,7 +946,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0003d0700dc09dsc00dp03ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00"
       }
     ],
     "memory": [
@@ -900,8 +977,8 @@
     ],
     "monitor": [
       {
-        "index": 26,
-        "attached_to": 23,
+        "index": 30,
+        "attached_to": 27,
         "class_list": [
           "monitor"
         ],
@@ -1097,7 +1174,181 @@
     ],
     "network_controller": [
       {
-        "index": 22,
+        "index": 18,
+        "attached_to": 16,
+        "class_list": [
+          "network_controller",
+          "pci"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 1,
+          "number": 0
+        },
+        "base_class": {
+          "hex": "0002",
+          "name": "Network controller",
+          "value": 2
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Ethernet controller",
+          "value": 0
+        },
+        "vendor": {
+          "hex": "8086",
+          "name": "Intel Corporation",
+          "value": 32902
+        },
+        "sub_vendor": {
+          "hex": "19e5",
+          "value": 6629
+        },
+        "device": {
+          "hex": "10fb",
+          "value": 4347
+        },
+        "sub_device": {
+          "hex": "d111",
+          "value": 53521
+        },
+        "revision": {
+          "hex": "0001",
+          "value": 1
+        },
+        "model": "Intel Ethernet controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.0/0000:01:00.0",
+        "sysfs_bus_id": "0000:01:00.0",
+        "unix_device_names": [
+          "enp1s0f0"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 48
+          },
+          {
+            "type": "io",
+            "base": 12320,
+            "range": 32,
+            "enabled": false,
+            "access": "read_write"
+          },
+          {
+            "type": "phwaddr",
+            "address": 48
+          }
+        ],
+        "detail": {
+          "function": 0,
+          "command": 1030,
+          "header_type": 0,
+          "secondary_bus": 0,
+          "prog_if": 0
+        },
+        "driver": "ixgbe",
+        "driver_module": "ixgbe",
+        "drivers": [
+          "ixgbe"
+        ],
+        "driver_modules": [
+          "ixgbe"
+        ],
+        "module_alias": "pci:v00008086d000010FBsv000019E5sd0000D111bc02sc00i00"
+      },
+      {
+        "index": 24,
+        "attached_to": 16,
+        "class_list": [
+          "network_controller",
+          "pci"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 1,
+          "number": 0
+        },
+        "base_class": {
+          "hex": "0002",
+          "name": "Network controller",
+          "value": 2
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Ethernet controller",
+          "value": 0
+        },
+        "vendor": {
+          "hex": "8086",
+          "name": "Intel Corporation",
+          "value": 32902
+        },
+        "sub_vendor": {
+          "hex": "19e5",
+          "value": 6629
+        },
+        "device": {
+          "hex": "10fb",
+          "value": 4347
+        },
+        "sub_device": {
+          "hex": "d111",
+          "value": 53521
+        },
+        "revision": {
+          "hex": "0001",
+          "value": 1
+        },
+        "model": "Intel Ethernet controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.0/0000:01:00.1",
+        "sysfs_bus_id": "0000:01:00.1",
+        "unix_device_names": [
+          "enp1s0f1"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 48
+          },
+          {
+            "type": "io",
+            "base": 12288,
+            "range": 32,
+            "enabled": false,
+            "access": "read_write"
+          },
+          {
+            "type": "phwaddr",
+            "address": 48
+          }
+        ],
+        "detail": {
+          "function": 1,
+          "command": 1030,
+          "header_type": 0,
+          "secondary_bus": 0,
+          "prog_if": 0
+        },
+        "driver": "ixgbe",
+        "driver_module": "ixgbe",
+        "drivers": [
+          "ixgbe"
+        ],
+        "driver_modules": [
+          "ixgbe"
+        ],
+        "module_alias": "pci:v00008086d000010FBsv000019E5sd0000D111bc02sc00i00"
+      },
+      {
+        "index": 26,
         "attached_to": 0,
         "class_list": [
           "network_controller",
@@ -1180,8 +1431,8 @@
     ],
     "network_interface": [
       {
-        "index": 31,
-        "attached_to": 0,
+        "index": 36,
+        "attached_to": 18,
         "class_list": [
           "network_interface"
         ],
@@ -1191,19 +1442,38 @@
           "value": 263
         },
         "sub_class": {
-          "hex": "0000",
-          "name": "Loopback",
-          "value": 0
+          "hex": "0001",
+          "name": "Ethernet",
+          "value": 1
         },
-        "model": "Loopback network interface",
-        "sysfs_id": "/class/net/lo",
+        "model": "Ethernet network interface",
+        "sysfs_id": "/class/net/enp1s0f0",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:01.0/0000:01:00.0",
         "unix_device_names": [
-          "lo"
+          "enp1s0f0"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 48
+          },
+          {
+            "type": "phwaddr",
+            "address": 48
+          }
+        ],
+        "driver": "ixgbe",
+        "driver_module": "ixgbe",
+        "drivers": [
+          "ixgbe"
+        ],
+        "driver_modules": [
+          "ixgbe"
         ]
       },
       {
-        "index": 32,
-        "attached_to": 22,
+        "index": 37,
+        "attached_to": 26,
         "class_list": [
           "network_interface"
         ],
@@ -1241,11 +1511,74 @@
         "driver_modules": [
           "e1000e"
         ]
+      },
+      {
+        "index": 39,
+        "attached_to": 24,
+        "class_list": [
+          "network_interface"
+        ],
+        "base_class": {
+          "hex": "0107",
+          "name": "Network Interface",
+          "value": 263
+        },
+        "sub_class": {
+          "hex": "0001",
+          "name": "Ethernet",
+          "value": 1
+        },
+        "model": "Ethernet network interface",
+        "sysfs_id": "/class/net/enp1s0f1",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:01.0/0000:01:00.1",
+        "unix_device_names": [
+          "enp1s0f1"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 48
+          },
+          {
+            "type": "phwaddr",
+            "address": 48
+          }
+        ],
+        "driver": "ixgbe",
+        "driver_module": "ixgbe",
+        "drivers": [
+          "ixgbe"
+        ],
+        "driver_modules": [
+          "ixgbe"
+        ]
+      },
+      {
+        "index": 41,
+        "attached_to": 0,
+        "class_list": [
+          "network_interface"
+        ],
+        "base_class": {
+          "hex": "0107",
+          "name": "Network Interface",
+          "value": 263
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Loopback",
+          "value": 0
+        },
+        "model": "Loopback network interface",
+        "sysfs_id": "/class/net/lo",
+        "unix_device_names": [
+          "lo"
+        ]
       }
     ],
     "pci": [
       {
-        "index": 12,
+        "index": 13,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1301,7 +1634,7 @@
         "label": "Onboard - Other"
       },
       {
-        "index": 15,
+        "index": 17,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1369,7 +1702,7 @@
         "label": "Onboard - Other"
       },
       {
-        "index": 18,
+        "index": 20,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1436,7 +1769,89 @@
         "label": "Onboard - Other"
       },
       {
-        "index": 21,
+        "index": 23,
+        "attached_to": 0,
+        "class_list": [
+          "pci",
+          "unknown"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 0,
+          "number": 22
+        },
+        "base_class": {
+          "hex": "0007",
+          "name": "Communication controller",
+          "value": 7
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Serial controller",
+          "value": 0
+        },
+        "pci_interface": {
+          "hex": "0002",
+          "name": "16550",
+          "value": 2
+        },
+        "vendor": {
+          "hex": "8086",
+          "name": "Intel Corporation",
+          "value": 32902
+        },
+        "sub_vendor": {
+          "hex": "17aa",
+          "value": 6058
+        },
+        "device": {
+          "hex": "a363",
+          "value": 41827
+        },
+        "sub_device": {
+          "hex": "3136",
+          "value": 12598
+        },
+        "revision": {
+          "hex": "0010",
+          "value": 16
+        },
+        "model": "Intel Serial controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:16.3",
+        "sysfs_bus_id": "0000:00:16.3",
+        "resources": [
+          {
+            "type": "io",
+            "base": 16544,
+            "range": 8,
+            "enabled": true,
+            "access": "read_write"
+          }
+        ],
+        "detail": {
+          "function": 3,
+          "command": 3,
+          "header_type": 0,
+          "secondary_bus": 0,
+          "prog_if": 2
+        },
+        "driver": "serial",
+        "driver_module": "8250_pci",
+        "drivers": [
+          "serial"
+        ],
+        "driver_modules": [
+          "8250_pci"
+        ],
+        "module_alias": "pci:v00008086d0000A363sv000017AAsd00003136bc07sc00i02",
+        "label": "Onboard - Other"
+      },
+      {
+        "index": 25,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1496,7 +1911,7 @@
         "label": "Onboard - Other"
       },
       {
-        "index": 25,
+        "index": 29,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1575,7 +1990,7 @@
     ],
     "sound": [
       {
-        "index": 19,
+        "index": 21,
         "attached_to": 0,
         "class_list": [
           "sound",
@@ -1629,7 +2044,7 @@
         "sysfs_bus_id": "0000:00:1f.3",
         "detail": {
           "function": 3,
-          "command": 6,
+          "command": 1030,
           "header_type": 0,
           "secondary_bus": 0,
           "prog_if": 128
@@ -1649,6 +2064,71 @@
     "storage_controller": [
       {
         "index": 10,
+        "attached_to": 12,
+        "class_list": [
+          "storage_controller",
+          "pci"
+        ],
+        "bus_type": {
+          "hex": "0004",
+          "name": "PCI",
+          "value": 4
+        },
+        "slot": {
+          "bus": 3,
+          "number": 0
+        },
+        "base_class": {
+          "hex": "0001",
+          "name": "Mass storage controller",
+          "value": 1
+        },
+        "sub_class": {
+          "hex": "0008",
+          "value": 8
+        },
+        "pci_interface": {
+          "hex": "0002",
+          "value": 2
+        },
+        "vendor": {
+          "hex": "1c5c",
+          "value": 7260
+        },
+        "sub_vendor": {
+          "hex": "1c5c",
+          "value": 7260
+        },
+        "device": {
+          "hex": "174a",
+          "value": 5962
+        },
+        "sub_device": {
+          "hex": "174a",
+          "value": 5962
+        },
+        "model": "Mass storage controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:1c.0/0000:03:00.0",
+        "sysfs_bus_id": "0000:03:00.0",
+        "detail": {
+          "function": 0,
+          "command": 1031,
+          "header_type": 0,
+          "secondary_bus": 0,
+          "prog_if": 2
+        },
+        "driver": "nvme",
+        "driver_module": "nvme",
+        "drivers": [
+          "nvme"
+        ],
+        "driver_modules": [
+          "nvme"
+        ],
+        "module_alias": "pci:v00001C5Cd0000174Asv00001C5Csd0000174Abc01sc08i02"
+      },
+      {
+        "index": 11,
         "attached_to": 0,
         "class_list": [
           "storage_controller",
@@ -1703,21 +2183,21 @@
         "resources": [
           {
             "type": "io",
-            "base": 12384,
+            "base": 16480,
             "range": 32,
             "enabled": true,
             "access": "read_write"
           },
           {
             "type": "io",
-            "base": 12416,
+            "base": 16512,
             "range": 4,
             "enabled": true,
             "access": "read_write"
           },
           {
             "type": "io",
-            "base": 12432,
+            "base": 16528,
             "range": 8,
             "enabled": true,
             "access": "read_write"
@@ -1742,8 +2222,8 @@
         "label": "Onboard - SATA"
       },
       {
-        "index": 14,
-        "attached_to": 11,
+        "index": 15,
+        "attached_to": 19,
         "class_list": [
           "storage_controller",
           "pci"
@@ -1771,93 +2251,28 @@
           "value": 2
         },
         "vendor": {
-          "hex": "1c5c",
-          "value": 7260
+          "hex": "10ec",
+          "value": 4332
         },
         "sub_vendor": {
-          "hex": "1c5c",
-          "value": 7260
+          "hex": "10ec",
+          "value": 4332
         },
         "device": {
-          "hex": "174a",
-          "value": 5962
+          "hex": "5762",
+          "value": 22370
         },
         "sub_device": {
-          "hex": "174a",
-          "value": 5962
-        },
-        "model": "Mass storage controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1c.0/0000:02:00.0",
-        "sysfs_bus_id": "0000:02:00.0",
-        "detail": {
-          "function": 0,
-          "command": 1031,
-          "header_type": 0,
-          "secondary_bus": 0,
-          "prog_if": 2
-        },
-        "driver": "nvme",
-        "driver_module": "nvme",
-        "drivers": [
-          "nvme"
-        ],
-        "driver_modules": [
-          "nvme"
-        ],
-        "module_alias": "pci:v00001C5Cd0000174Asv00001C5Csd0000174Abc01sc08i02"
-      },
-      {
-        "index": 16,
-        "attached_to": 17,
-        "class_list": [
-          "storage_controller",
-          "pci"
-        ],
-        "bus_type": {
-          "hex": "0004",
-          "name": "PCI",
-          "value": 4
-        },
-        "slot": {
-          "bus": 1,
-          "number": 0
-        },
-        "base_class": {
-          "hex": "0001",
-          "name": "Mass storage controller",
-          "value": 1
-        },
-        "sub_class": {
-          "hex": "0008",
-          "value": 8
-        },
-        "pci_interface": {
-          "hex": "0002",
-          "value": 2
-        },
-        "vendor": {
-          "hex": "1e0f",
-          "value": 7695
-        },
-        "sub_vendor": {
-          "hex": "1e0f",
-          "value": 7695
-        },
-        "device": {
-          "hex": "002a",
-          "value": 42
-        },
-        "sub_device": {
-          "hex": "00fb",
-          "value": 251
+          "hex": "5762",
+          "value": 22370
         },
         "revision": {
           "hex": "0001",
           "value": 1
         },
         "model": "Mass storage controller",
-        "sysfs_id": "/devices/pci0000:00/0000:00:1b.0/0000:01:00.0",
-        "sysfs_bus_id": "0000:01:00.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:1b.0/0000:02:00.0",
+        "sysfs_bus_id": "0000:02:00.0",
         "detail": {
           "function": 0,
           "command": 1030,
@@ -1873,15 +2288,57 @@
         "driver_modules": [
           "nvme"
         ],
-        "module_alias": "pci:v00001E0Fd0000002Asv00001E0Fsd000000FBbc01sc08i02"
+        "module_alias": "pci:v000010ECd00005762sv000010ECsd00005762bc01sc08i02"
       }
     ],
     "system": {
       "form_factor": "desktop"
     },
+    "unknown": [
+      {
+        "index": 31,
+        "attached_to": 0,
+        "class_list": [
+          "unknown"
+        ],
+        "base_class": {
+          "hex": "0007",
+          "name": "Communication controller",
+          "value": 7
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Serial controller",
+          "value": 0
+        },
+        "pci_interface": {
+          "hex": "0002",
+          "name": "16550",
+          "value": 2
+        },
+        "device": {
+          "hex": "0000",
+          "name": "16550A",
+          "value": 0
+        },
+        "model": "16550A",
+        "unix_device_names": [
+          "/dev/ttyS0"
+        ],
+        "resources": [
+          {
+            "type": "io",
+            "base": 16544,
+            "range": 0,
+            "enabled": true,
+            "access": "read_write"
+          }
+        ]
+      }
+    ],
     "usb_controller": [
       {
-        "index": 24,
+        "index": 28,
         "attached_to": 0,
         "class_list": [
           "usb_controller",
@@ -2189,19 +2646,19 @@
         }
       },
       {
-        "handle": 98,
+        "handle": 99,
         "name": "Firmware Version Info",
         "handles": [
           279172874304,
           283467841601,
           287762808898,
           292057776195,
-          408021893188,
-          141733920863
+          412316860484,
+          158913790048
         ]
       },
       {
-        "handle": 99,
+        "handle": 100,
         "name": "$MEI",
         "handles": [
           0

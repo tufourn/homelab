@@ -53,6 +53,9 @@
           nixd
           alejandra
 
+          opentofu
+          terraform-ls
+
           just
         ];
       };

@@ -2,7 +2,7 @@
   disko.devices = {
     disk.incus = {
       type = "disk";
-      device = "/dev/disk/by-id/nvme-eui.00000000000000008ce38e0300b15acd";
+      device = "/dev/disk/by-id/nvme-TEAM_TM8FP4004T_1B2310020142256_1";
 
       content = {
         type = "gpt";
