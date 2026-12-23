@@ -144,6 +144,7 @@
     curl
     gitMinimal
     vim
+    herdr
   ];
 
   nix.settings.experimental-features = [
